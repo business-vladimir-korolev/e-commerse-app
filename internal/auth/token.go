@@ -42,10 +42,7 @@ func (tm *TokenManager) Generate(userID int64) (string, error) {
 		},
 	}
 
-	token := jwt.NewWithClaims(
-		jwt.SigningMethodHS256,
-		claims,
-	)
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
 	return token.SignedString(tm.secret)
 }
